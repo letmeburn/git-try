@@ -1,79 +1,129 @@
-Tutorial Git Push di Arch Linux (Lengkap)
-Dokumen ini berisi panduan lengkap menggunakan Git untuk melakukan push project dari Arch Linux ke GitHub, dengan penjelasan tiap langkah.
-0. Prasyarat
-- Arch Linux terpasang
-- Akun GitHub aktif
-- Git sudah terinstall
+Git Push Tutorial on Arch Linux
 
-Cek Git:
+This repository demonstrates a complete and correct workflow for pushing a local project from Arch Linux to GitHub using Git.
+
+Requirements
+
+Arch Linux
+
+Git installed
+
+A GitHub account
+
+Install Git if needed:
+
+sudo pacman -S git
+
+
+Check Git:
+
 git --version
 
-Install Git jika belum ada:
-sudo pacman -S git
-1. Konfigurasi Identitas Git (Sekali Saja)
-Git perlu mengetahui identitas pembuat commit.
+1. Configure Git Identity (One Time Only)
 
-Perintah:
-git config --global user.name "USERNAME_GITHUB"
-git config --global user.email "EMAIL_GITHUB"
+Git needs to know who creates the commits.
 
-Cek konfigurasi:
+git config --global user.name "YOUR_GITHUB_USERNAME"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+
+
+Verify:
+
 git config --global --list
-2. Buat Repository di GitHub (Singkat)
-1. Buat repository baru di GitHub
-2. Salin link repository (HTTPS)
 
-Contoh:
+2. Create Repository on GitHub (Short)
+
+Create a new repository on GitHub
+
+Copy the repository HTTPS link
+
+Example:
+
 https://github.com/USERNAME/git-try.git
-3. Siapkan Folder Project di Arch Linux
-Masuk ke folder kerja dan buat project:
 
+3. Prepare Project Directory
 cd ~/Documents
 mkdir code
 cd code
 
-Buat file contoh:
+
+Create a sample file:
+
 touch main.py
 nano main.py
-4. Inisialisasi Repository Git
-Perintah:
+
+
+Example content:
+
+print("Hello from Arch Linux")
+
+4. Initialize Git Repository
 git init
 
-Penjelasan:
-Mengubah folder menjadi repository Git.
-5. Gunakan Branch main
-Perintah:
+
+This command turns the directory into a Git repository.
+
+5. Use main Branch
+
+GitHub uses main as the default branch.
+
 git branch -m main
 
-Penjelasan:
-Menyesuaikan branch dengan standar GitHub.
-6. Tambahkan File ke Staging Area
-Perintah:
+6. Add Files to Staging Area
 git add .
 
-Cek status:
+
+Check status:
+
 git status
-7. Commit Perubahan
-Perintah:
+
+7. Commit Changes
 git commit -m "initial commit"
 
-Penjelasan:
-Menyimpan snapshot perubahan.
-8. Hubungkan Repo Lokal ke GitHub
-Perintah:
+
+A commit is a snapshot of your project at a specific point in time.
+
+8. Connect Local Repo to GitHub
 git remote add origin https://github.com/USERNAME/git-try.git
 
-Cek remote:
+
+Verify:
+
 git remote -v
-9. Push ke GitHub
-Perintah:
+
+9. Push to GitHub (First Time)
 git push -u origin main
 
-Login:
-- Username: username GitHub
-- Password: Personal Access Token (PAT)
-10. Workflow Harian
+
+Login when prompted:
+
+Username: GitHub username
+
+Password: GitHub Personal Access Token (PAT)
+
+GitHub no longer supports account passwords for Git operations.
+
+10. Daily Workflow
+
+After making changes:
+
 git status
 git add .
-git commit -m "pesan perubahan"
+git commit -m "your commit message"
 git push
+
+Notes
+
+Use Personal Access Token or SSH for authentication
+
+-u is only required on the first push
+
+Recommended for Arch Linux users to use SSH for long-term projects
+
+Result
+
+After a successful push:
+
+Local branch main is synced with origin/main
+
+Files appear on GitHub repository
